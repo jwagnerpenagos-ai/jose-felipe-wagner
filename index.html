@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>José Felipe Wagner Penagos · Ingeniería de Sistemas</title>
+  <meta name="description" content="Portafolio de José Felipe Wagner Penagos: IA generativa, RAG, automatización y desarrollo full stack." />
+  <meta property="og:title" content="José Felipe Wagner Penagos · Portafolio" />
+  <meta property="og:description" content="IA generativa, RAG, automatización y desarrollo full stack." />
+  <meta property="og:image" content="/assets/og.png" />
+  <meta name="theme-color" content="#0D1030" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#proyectos" data-i18n="skip">Saltar a los proyectos</a>
+
+  <header class="nav">
+    <a class="nav-name" href="#top">JFWP</a>
+    <nav aria-label="Principal">
+      <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+      <a href="#laboratorio" data-i18n="nav.lab">Laboratorio IA</a>
+      <a href="#sobre-mi" data-i18n="nav.about">Sobre mí</a>
+      <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    </nav>
+    <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Change language">EN</button>
+  </header>
+
+  <main id="top">
+    <!-- HERO: el nombre se "genera" desde ruido, como un modelo de difusión -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="noise" aria-hidden="true"></canvas>
+      <div class="hero-copy">
+        <h1 id="hero-title" class="sr-only">José Felipe Wagner Penagos</h1>
+        <p class="hero-role" data-i18n="hero.role">Estudiante de Ingeniería de Sistemas que construye con IA generativa, RAG y automatización, de punta a punta.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#proyectos" data-i18n="hero.cta">Ver proyectos</a>
+          <button class="btn btn-ghost" id="regen" type="button" data-i18n="hero.regen">Volver a generar</button>
+        </div>
+      </div>
+      <p class="sampler" aria-hidden="true"><span id="step">t = 1.00</span><span data-i18n="hero.hint">pasa el cursor para añadir ruido</span></p>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section" aria-labelledby="proj-title">
+      <h2 id="proj-title" class="section-title" data-i18n="proj.title">Proyectos</h2>
+
+      <article class="feature" id="batgan">
+        <div class="feature-media batgan-media">
+          <figure>
+            <img src="/assets/batgan/reales.webp" alt="Dibujos reales de murciélagos del dataset Quick, Draw!" data-i18n-alt="batgan.altReal" width="400" height="400" loading="lazy" />
+            <figcaption data-i18n="batgan.real">Dibujos reales</figcaption>
+          </figure>
+          <figure>
+            <img id="epoch-img" src="/assets/batgan/epoca_15.webp" alt="Dibujos generados por la GAN" data-i18n-alt="batgan.altGen" width="400" height="400" loading="lazy" />
+            <figcaption><span data-i18n="batgan.gen">Generados por la GAN, época</span> <output id="epoch-out">15</output></figcaption>
+          </figure>
+          <label class="slider">
+            <span data-i18n="batgan.slider">Mueve para ver cómo aprende</span>
+            <input id="epoch" type="range" min="1" max="15" value="15" />
+          </label>
+        </div>
+        <div class="feature-text">
+          <h3>BatGAN Lab</h3>
+          <p data-i18n="batgan.desc">Una red generativa adversaria convolucional (DCGAN) que aprende a dibujar murciélagos a partir de 20 000 bocetos del dataset Quick, Draw! de Google. Incluye un laboratorio web donde la misma red se entrena en vivo en el navegador, con hiperparámetros editables y visualización de cada capa.</p>
+          <ul class="tags"><li>PyTorch</li><li>TensorFlow.js</li><li>JavaScript</li></ul>
+          <p class="links">
+            <a href="https://jwagnerpenagos-ai.github.io/batgan-lab/" target="_blank" rel="noopener" data-i18n="common.demo">Probar la demo</a>
+            <a href="https://github.com/jwagnerpenagos-ai/batgan-lab" target="_blank" rel="noopener" data-i18n="common.code">Ver código</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="feature flip" id="rag">
+        <div class="feature-media chat" aria-label="Ejemplo de conversación con el chatbot" data-i18n-aria="rag.aria">
+          <div class="msg user" data-i18n="rag.q1">¿Qué es Latinoamérica Comparte?</div>
+          <div class="msg bot"><span class="retrieval" data-i18n="rag.r1">3 fragmentos recuperados · FAISS + búsqueda híbrida</span><span data-i18n="rag.a1">Responde solo con lo que encuentra en los documentos de la organización.</span></div>
+          <div class="msg user" data-i18n="rag.q2">¿Quién ganó el último mundial?</div>
+          <div class="msg bot"><span class="retrieval off" data-i18n="rag.r2">0 fragmentos relevantes</span>No tengo suficiente información para responder esa pregunta con los datos disponibles.</div>
+        </div>
+        <div class="feature-text">
+          <h3 data-i18n="rag.title">Chatbot RAG para Latinoamérica Comparte</h3>
+          <p data-i18n="rag.desc">Asistente que responde preguntas sobre los programas de la organización usando sus documentos reales. Recupera contexto con embeddings locales e índice FAISS, genera la respuesta con Llama vía Groq y, si no hay información suficiente, lo dice en lugar de inventar.</p>
+          <ul class="tags"><li>FastAPI</li><li>FAISS</li><li>Sentence Transformers</li><li>Groq</li><li>React</li></ul>
+          <p class="links"><a href="https://github.com/jwagnerpenagos-ai/latinoamerica-comparte-rag-chatbot" target="_blank" rel="noopener" data-i18n="common.code">Ver código</a></p>
+        </div>
+      </article>
+
+      <article class="feature" id="tic">
+        <div class="feature-media arch" role="img" aria-label="Arquitectura: React se comunica con un API Gateway que reparte a cinco microservicios Flask conectados a PostgreSQL" data-i18n-aria="tic.aria">
+          <div class="node node-front">React</div>
+          <div class="wire"></div>
+          <div class="node node-gw">API Gateway</div>
+          <div class="services">
+            <span>auth</span><span data-i18n="tic.s1">ubicaciones</span><span data-i18n="tic.s2">dispositivos</span><span data-i18n="tic.s3">métricas</span><span data-i18n="tic.s4">alertas</span>
+          </div>
+          <div class="wire"></div>
+          <div class="node node-db">PostgreSQL</div>
+        </div>
+        <div class="feature-text">
+          <h3 data-i18n="tic.title">Proyecto TIC Hospitalario</h3>
+          <p data-i18n="tic.desc">Plataforma para gestionar y monitorear la infraestructura tecnológica de un hospital: ubicaciones, dispositivos, métricas y alertas, con roles de administrador y de consulta. El backend son microservicios Flask detrás de un API Gateway, todo levantado con Docker Compose.</p>
+          <ul class="tags"><li>React</li><li>Flask</li><li>JWT</li><li>PostgreSQL</li><li>Docker</li></ul>
+          <p class="links"><a href="https://github.com/jwagnerpenagos-ai/proyecto-ticHospitalario" target="_blank" rel="noopener" data-i18n="common.code">Ver código</a></p>
+        </div>
+      </article>
+
+      <article class="feature flip" id="orianna">
+        <div class="feature-media flow">
+          <div class="voice" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <p class="voice-text" data-i18n="ori.voice">“Agéndame el parcial de cálculo el jueves a las 7”</p>
+          <ol class="steps">
+            <li>Telegram</li><li data-i18n="ori.s1">Transcripción</li><li data-i18n="ori.s2">n8n interpreta la intención</li><li>Google Calendar</li>
+          </ol>
+        </div>
+        <div class="feature-text">
+          <h3>Orianna <small data-i18n="common.wip">en desarrollo</small></h3>
+          <p data-i18n="ori.desc">Asistente personal por notas de voz en Telegram. Interpreta lo que dices y lo convierte en eventos de calendario, consultas en Drive o avisos de correos importantes. Corre en n8n con Docker sobre la capa gratuita de Oracle Cloud.</p>
+          <ul class="tags"><li>n8n</li><li>Docker</li><li>Telegram Bot API</li><li>Google APIs</li></ul>
+          <p class="links"><a href="https://github.com/jwagnerpenagos-ai/Orianna" target="_blank" rel="noopener" data-i18n="common.code">Ver código</a></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- LABORATORIO -->
+    <section id="laboratorio" class="section lab" aria-labelledby="lab-title">
+      <h2 id="lab-title" class="section-title" data-i18n="lab.title">Laboratorio de IA generativa</h2>
+      <p class="section-lead" data-i18n="lab.lead">Experimentos cortos con modelos abiertos de Hugging Face: imagen, música y voz generadas en mi propio equipo.</p>
+
+      <div class="lab-grid">
+        <figure class="lab-item tall">
+          <img src="/assets/isla.webp" alt="Isla flotante con un árbol gigante sobre un mar de nubes, generada con SD-Turbo" data-i18n-alt="lab.altIsla" width="800" height="800" loading="lazy" />
+          <figcaption><a href="https://github.com/jwagnerpenagos-ai/sd-turbo" target="_blank" rel="noopener">SD-Turbo</a> <span data-i18n="lab.isla">· texto a imagen en CPU, 10 pasos</span></figcaption>
+        </figure>
+        <figure class="lab-item">
+          <img src="/assets/meteoro.webp" alt="Meteoro en el espacio profundo, generado con Stable Diffusion XL" data-i18n-alt="lab.altMeteoro" width="800" height="800" loading="lazy" />
+          <figcaption><a href="https://github.com/jwagnerpenagos-ai/sd-xl" target="_blank" rel="noopener">SDXL</a> <span data-i18n="lab.meteoro">· más pasos, más detalle</span></figcaption>
+        </figure>
+        <div class="lab-item audio">
+          <h3 data-i18n="lab.soundTitle">Sonido generado</h3>
+          <div class="track">
+            <p><a href="https://github.com/jwagnerpenagos-ai/musicgen" target="_blank" rel="noopener">MusicGen</a> <span data-i18n="lab.music">· rock de estadio a 140 BPM desde un prompt de texto</span></p>
+            <audio controls preload="none" src="/assets/musicgen.mp3"></audio>
+          </div>
+          <div class="track">
+            <p><a href="https://github.com/jwagnerpenagos-ai/chatterbox-tts" target="_blank" rel="noopener">Chatterbox TTS</a> <span data-i18n="lab.voice">· texto a voz en español con control de emoción y ritmo</span></p>
+            <audio controls preload="none" src="/assets/chatterbox.mp3"></audio>
+          </div>
+        </div>
+        <div class="lab-item neuron">
+          <h3><a href="https://github.com/jwagnerpenagos-ai/neurona-riego-plantas" target="_blank" rel="noopener" data-i18n="lab.neuronTitle">Neurona para riego</a></h3>
+          <p data-i18n="lab.neuron">Una neurona escrita desde cero que decide si regar una planta. Prueba tú:</p>
+          <div class="neuron-ui">
+            <label><span><span data-i18n="lab.hum">Humedad</span> <output id="hum-out">45</output> %</span><input id="hum" type="range" min="0" max="100" value="45" /></label>
+            <label><span><span data-i18n="lab.temp">Temperatura</span> <output id="temp-out">28</output> °C</span><input id="temp" type="range" min="0" max="45" value="28" /></label>
+            <p class="neuron-result"><span id="neuron-verdict"></span> <span class="prob">(<span id="neuron-p"></span>)</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="section about" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title" data-i18n="about.title">Sobre mí</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p data-i18n="about.p1">Soy José Felipe, estudiante de séptimo semestre de Ingeniería de Sistemas en la Universidad Santo Tomás (Tunja), y vivo en Duitama, Boyacá.</p>
+          <p data-i18n="about.p2">Me gusta llevar una idea hasta algo que alguien pueda usar: entrenar el modelo, exponerlo en una API y ponerle una interfaz. En la universidad he trabajado calidad y seguridad de software, cloud computing, Big Data e IA generativa, y en equipo he participado en proyectos como HackTech 5.0.</p>
+          <p data-i18n="about.p3">Ahora mismo busco prácticas empresariales en un rol de tecnología. Hablo español e inglés.</p>
+        </div>
+        <dl class="stack">
+          <div><dt data-i18n="stack.lang">Lenguajes</dt><dd>Python, JavaScript, SQL, HTML, CSS</dd></div>
+          <div><dt>Backend</dt><dd>FastAPI, Flask, Node.js, APIs REST, JWT</dd></div>
+          <div><dt>Frontend</dt><dd>React, Vite, Tailwind CSS</dd></div>
+          <div><dt data-i18n="stack.ai">IA y datos</dt><dd>PyTorch, TensorFlow.js, Hugging Face, FAISS, PostgreSQL</dd></div>
+          <div><dt data-i18n="stack.infra">Infraestructura</dt><dd>Docker, n8n, Vercel, Firebase, Oracle Cloud, Git</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="section contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact-title" data-i18n="contact.title">¿Hablamos?</h2>
+      <p data-i18n="contact.lead">Escríbeme para prácticas, proyectos o simplemente para conversar de tecnología.</p>
+      <p class="contact-links">
+        <a class="btn btn-solid" href="mailto:jwagnerpenagos@gmail.com">jwagnerpenagos@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/jos%C3%A9-felipe-wagner-penagos-20406b401/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/jwagnerpenagos-ai" target="_blank" rel="noopener">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer">Hecho a mano con HTML, CSS y JavaScript. El nombre de arriba se genera desde ruido cada vez que cargas la página.</p>
+  </footer>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>

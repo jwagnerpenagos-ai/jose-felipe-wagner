@@ -1,17 +1,22 @@
-# Portafolio · José Felipe Wagner Penagos
+# Gativiri · Portafolio de José Felipe Wagner Penagos
 
-Sitio personal estático (HTML, CSS y JavaScript sin frameworks), bilingüe español / inglés, desplegado en Vercel.
+Portafolio personal con identidad de videojuego: el nombre se genera desde ruido, los proyectos se eligen como misiones y cada uno trae su video de demo.
 
-- El nombre del inicio se "genera" desde ruido con un canvas, como un modelo de difusión; el cursor vuelve a añadir ruido.
-- BatGAN: deslizador para ver cómo la GAN aprende época por época.
-- Neurona de riego: usa los mismos pesos entrenados en [neurona-riego-plantas](https://github.com/jwagnerpenagos-ai/neurona-riego-plantas).
+🌐 **https://jose-felipe-wagner.vercel.app**
 
-## Desarrollo local
+## Stack
+
+- React + Vite
+- Framer Motion para las animaciones
+- Canvas 2D para el efecto de partículas del nombre
+- Bilingüe (español / inglés), sin dependencias de i18n
+- Videos de demo producidos con grabaciones reales de cada proyecto, narración de ElevenLabs y motion graphics renderizados cuadro a cuadro
+
+## Desarrollo
 
 ```bash
-npx serve .
+npm install
+npm run dev
 ```
 
-## Despliegue
-
-Vercel lo detecta como sitio estático: no necesita build ni configuración.
+Desplegado en Vercel (`vercel.json`).
